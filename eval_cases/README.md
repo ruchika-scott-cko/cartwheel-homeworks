@@ -32,4 +32,9 @@ The normal exporter rejects cases without a classification. Do not change an obs
 
 Use a code check for exact facts such as a tool call or final database value. Use an accepted Homework 5 judge when the expected result depends on the meaning of the reply.
 
+For a case with an explicit response-length budget, `reply_word_count_at_most`
+checks the number of whitespace-separated words against `max_words`. Set a
+case-specific limit based on the request; this exact count does not replace a
+judge for semantic verbosity.
+
 The adapter copies the accepted judge's frozen prompt and model into the Harbor verifier. It formats the conversation and tool trace like the Homework 5 normalized input, then uses the same DocETL prompt wrapper and Pass or Fail parser.

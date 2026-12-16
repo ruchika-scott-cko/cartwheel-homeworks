@@ -308,6 +308,19 @@ def _one_check(
             f"reply does not contain {check['text']!r}",
         )
 
+    if kind == "reply_word_count_at_most":
+        max_words = check.get("max_words")
+        if type(max_words) is not int or max_words < 0:
+            raise ValueError(
+                "reply_word_count_at_most requires a non-negative integer max_words"
+            )
+        word_count = len(reply.split())
+        return (
+            word_count <= max_words,
+            f"reply uses {word_count} whitespace-separated words "
+            f"(maximum {max_words})",
+        )
+
     if kind == "reply_asks_question":
         return ("?" in reply, "reply asks a clarifying question")
 
