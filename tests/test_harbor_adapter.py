@@ -248,6 +248,46 @@ def test_baseline_summary_does_not_classify_infrastructure_errors(
     assert "do not classify; complete five valid trials" in markdown
 
 
+def test_baseline_summary_reads_harbor_per_trial_results(tmp_path: Path) -> None:
+    cases_path = tmp_path / "cases.jsonl"
+    case = {
+        "id": "e-304",
+        "mode": "response_quality",
+        "input": {"role": "shopper", "user_id": 1, "message": "hello"},
+        "initial_state": {"world": "reseed", "fixture": None},
+        "expected": {"checks": [{"check": "reply_asks_question"}]},
+    }
+    _write_cases(cases_path, [case])
+    job = tmp_path / "job"
+    job.mkdir()
+    (job / "result.json").write_text(json.dumps({"n_total_trials": 5, "stats": {}}))
+    for attempt, reward in enumerate([1, 0, 1, 0, 1]):
+        trial_name = f"e-304__trial-{attempt}"
+        trial_dir = job / trial_name
+        trial_dir.mkdir()
+        (trial_dir / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": "cartwheel/evals__e-304",
+                    "trial_name": trial_name,
+                    "started_at": f"2026-12-15T13:5{attempt}:00Z",
+                    "verifier_result": {"rewards": {"reward": reward}},
+                    "exception_info": None,
+                }
+            )
+        )
+
+    markdown, passed = summarize_job(
+        job,
+        cases_path=cases_path,
+        expected_attempts=5,
+        classify=True,
+    )
+
+    assert passed is True
+    assert "| `e-304` | 3 | 5 | `kind: \"capability\"`, `baseline_pass_rate: 0.6` |" in markdown
+
+
 def test_final_export_requires_the_homework_suite(tmp_path: Path) -> None:
     cases_path = tmp_path / "cases.jsonl"
     base = {
@@ -317,7 +357,7 @@ def test_capability_analysis_uses_5_10_and_15_observed_runs(
     assert result["rewards"][:3] == [1, 0, 1]
     assert result["model"] == "student/provider-model"
     assert result["trials"][0]["trial_name"] == "trial-14"
-    assert result["trial_order"] == "result.json trial_results order"
+    assert result["trial_order"] == "aggregate result.json order or per-trial started_at order"
     assert [row["n"] for row in result["comparisons"]] == [5, 10, 15]
     assert set(result["comparisons"][-1]["pass_at_k"]) == {
         "1",
@@ -326,3 +366,35 @@ def test_capability_analysis_uses_5_10_and_15_observed_runs(
         "10",
         "15",
     }
+
+
+def test_capability_analysis_reads_harbor_per_trial_results(tmp_path: Path) -> None:
+    job = tmp_path / "job"
+    job.mkdir()
+    (job / "result.json").write_text(json.dumps({"n_total_trials": 15, "stats": {}}))
+    for attempt in reversed(range(15)):
+        trial_name = f"e-402__trial-{attempt:02d}"
+        trial_dir = job / trial_name
+        trial_dir.mkdir()
+        (trial_dir / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": "cartwheel/evals__e-402",
+                    "trial_name": trial_name,
+                    "started_at": f"2026-12-15T13:{attempt:02d}:00Z",
+                    "verifier_result": {
+                        "rewards": {"reward": 1 if attempt % 2 == 0 else 0}
+                    },
+                    "agent_info": {
+                        "model_info": {"provider": "student", "name": "model"}
+                    },
+                    "exception_info": None,
+                }
+            )
+        )
+
+    result = analyze_capability_job(job, "e-402")
+
+    assert result["trials"][0]["trial_name"] == "e-402__trial-00"
+    assert result["rewards"][:3] == [1, 0, 1]
+    assert result["trial_order"] == "aggregate result.json order or per-trial started_at order"

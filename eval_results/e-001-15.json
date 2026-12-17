@@ -1,0 +1,117 @@
+{
+  "case_id": "e-001",
+  "model": "gemini-2.5-flash",
+  "trial_order": "aggregate result.json order or per-trial started_at order",
+  "trials": [
+    {
+      "trial_name": "e-001__fEcJDSL",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__fCDRhNj",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__qwy82Nm",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__JD8kyDc",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__vdbWPad",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__4TPzKtR",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__cTcew9h",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__7KPXyue",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__NVRaR7U",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__SAqo3qb",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__3ytqUMb",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__cQitv8P",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-001__pWDikQu",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__Q7DXWXU",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-001__dtiu2fq",
+      "passed": 0
+    }
+  ],
+  "rewards": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "n": 15,
+  "successes": 8,
+  "comparisons": [
+    {
+      "n": 5,
+      "successes": 3,
+      "pass_at_k": {
+        "1": 0.6,
+        "3": 1.0,
+        "5": 1.0
+      }
+    },
+    {
+      "n": 10,
+      "successes": 6,
+      "pass_at_k": {
+        "1": 0.6,
+        "3": 0.9666666666666667,
+        "5": 1.0
+      }
+    },
+    {
+      "n": 15,
+      "successes": 8,
+      "pass_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.9230769230769231,
+        "5": 0.993006993006993,
+        "10": 1.0,
+        "15": 1.0
+      }
+    }
+  ]
+}
