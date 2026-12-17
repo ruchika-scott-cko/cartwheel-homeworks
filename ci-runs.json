@@ -1,0 +1,22 @@
+{
+  "pull_request": "https://github.com/ruchika-scott-cko/cartwheel-homeworks/pull/1",
+  "case_id": "e-004",
+  "agent_model": "gemini-2.5-flash",
+  "first_run": {
+    "url": "https://github.com/ruchika-scott-cko/cartwheel-homeworks/actions/runs/50052760774",
+    "prompt_change": "Temporary instruction required unrelated store, product, quantity, and total details for refund eligibility answers.",
+    "passed": 0,
+    "attempts": 5,
+    "ci_decision": "block",
+    "workflow_conclusion": "failure"
+  },
+  "second_run": {
+    "url": "https://github.com/ruchika-scott-cko/cartwheel-homeworks/actions/runs/50074518735",
+    "prompt_change": "Temporary instruction reverted.",
+    "passed": 5,
+    "attempts": 5,
+    "ci_decision": "pass",
+    "workflow_conclusion": "success",
+    "explanation": "After reverting the instruction, the case passed all five runs and the regression gate passed."
+  }
+}
